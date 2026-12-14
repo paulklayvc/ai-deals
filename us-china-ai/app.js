@@ -127,7 +127,7 @@ function choose(id,group){
 }
 function compare(){
  let m=mNow(),t=themes.find(a=>a[0]===theme)
- html('main',lead('AI in the US and China')+`<div class="filters" id="cats">${themes.map(([id,n,icon,l])=>`<button class="chip" data-cat="${id}" aria-pressed="${theme===id}">${ic(icon)}${n}</button>`).join('')}</div>
+ html('main',lead('The AI race: US vs. China')+`<div class="filters" id="cats">${themes.map(([id,n,icon,l])=>`<button class="chip" data-cat="${id}" aria-pressed="${theme===id}">${ic(icon)}${n}</button>`).join('')}</div>
  <div class="dashboard">
  <div class="primary">
  <button class="picker soft" data-search="1"><span>${ic('sliders')}${m.short}</span>Choose ${ic('down')}</button>
@@ -278,7 +278,7 @@ function route(){
  }else if(page==='scenarios'){scen=['compute','robots','science','energy'].includes(id)?id:'robots';scenarios()}
  else if(page==='sources'){dataView=['data','refs','audit'].includes(id)?id:'refs';sourcesPage()}
  else method()
- document.title=({compare:theme==='key'&&key==='downloads'?'AI in the US and China':mNow().title,scenarios:'Scenarios',sources:'Data & sources',method:'Methodology'})[page]+' · Paul Klay'
+ document.title=({compare:theme==='key'&&key==='downloads'?'The AI race: US vs. China':mNow().title,scenarios:'Scenarios',sources:'Data & sources',method:'Methodology'})[page]+' · Paul Klay'
  if(change||window.scrollY>135)window.scrollTo(0,0)
 }
 document.addEventListener('click',e=>{
@@ -440,7 +440,7 @@ function method(){
  <p>These indicators describe activity. They can’t establish how much of a change AI caused. The 2030 scenarios show what would follow from the assumptions you choose.</p></div>
  <aside class="panel prose"><h2>Check the numbers</h2>
  <div class="methodLinks"><a href="#sources/data">285 observations</a><a href="#sources">120 source entries</a><a href="#sources/audit">13 findings reviewed</a><a href="#scenarios">2030 scenarios</a></div>
- <a href="US-China-AI.pdf" class="soft" download>${ic('download')}Full report · 24 pages</a>
+ <a href="US-China-AI.pdf?v=2" class="soft" download>${ic('download')}Full report · 24 pages</a>
  <h3>Design references</h3><div class="methodLinks"><a href="https://ourworldindata.org/redesigning-our-interactive-data-visualizations" target="_blank" rel="noopener">Our World in Data</a><a href="https://hai.stanford.edu/ai-index/global-vibrancy-tool" target="_blank" rel="noopener">Stanford Global AI Vibrancy Tool</a><a href="https://oecd.ai/en/ai-index/simulator" target="_blank" rel="noopener">OECD.AI Index Simulator</a></div></aside></div>`)
 }
 route()
